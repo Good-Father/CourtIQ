@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CourtIQ — Self-Rating Tenis 50 Pertanyaan dengan Reality Check ala USTA/NTRP. Cek IQ Lapanganmu sekarang." />
+  <title>CourtIQ — Self-Rating Tenis NTRP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23D4E84F'/%3E%3Cpath d='M50 5a45 45 0 0 1 0 90M50 5a45 45 0 0 0 0 90' stroke='%23ffffff' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- SCREEN 1: LANDING -->
+  <section id="screen-welcome" class="screen active">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-ball"></span>
+        <span class="brand-name">CourtIQ</span>
+      </div>
+      <nav class="topbar-nav">
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="hero-text">
+        <span class="badge">SELF-RATING TENIS · NTRP 1.0–7.0</span>
+        <h1>Cek <span class="hl">IQ Lapanganmu</span> dalam 10 Menit.</h1>
+        <p class="lede">
+          50 pertanyaan jujur untuk mengukur level NTRP-mu — dilengkapi
+          <strong>Reality Check</strong> berdasarkan margin kemenangan dan bukti sejarah kompetisi,
+          persis seperti standar USTA dan UTR.
+        </p>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="goToScreen('instructions')">
+            Mulai Tes Sekarang →
+          </button>
+          <button class="btn-ghost" onclick="document.getElementById('what-is-ntrp').scrollIntoView({behavior:'smooth'})">
+            Apa itu NTRP?
+          </button>
+        </div>
+        <div class="meta-row">
+          <span>⏱ ± 10–15 menit</span>
+          <span>🔒 Data tersimpan di browser-mu saja</span>
+          <span>📄 Hasil bisa di-export ke PDF</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" aria-label="Lapangan tenis">
+          <rect width="320" height="320" rx="20" fill="#2E7D3A"/>
+          <rect x="40" y="40" width="240" height="240" stroke="#fff" stroke-width="3" fill="none"/>
+          <line x1="40" y1="160" x2="280" y2="160" stroke="#fff" stroke-width="3"/>
+          <line x1="160" y1="40" x2="160" y2="280" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
+          <line x1="80" y1="100" x2="240" y2="100" stroke="#fff" stroke-width="2"/>
+          <line x1="80" y1="220" x2="240" y2="220" stroke="#fff" stroke-width="2"/>
+          <line x1="80" y1="100" x2="80" y2="220" stroke="#fff" stroke-width="2"/>
+          <line x1="240" y1="100" x2="240" y2="220" stroke="#fff" stroke-width="2"/>
+          <circle cx="240" cy="80" r="14" fill="#D4E84F"/>
+          <path d="M226 80 Q240 70 254 80 M226 80 Q240 90 254 80" stroke="#fff" stroke-width="1.5" fill="none"/>
+        </svg>
+      </div>
+    </main>
+
+    <section class="info-grid" id="what-is-ntrp">
+      <div class="info-card">
+        <div class="icon-circle">📊</div>
+        <h3>Apa itu NTRP?</h3>
+        <p>National Tennis Rating Program — sistem rating tenis 1.0 (pemula murni) hingga 7.0 (profesional ATP/ITF) yang dipakai resmi oleh USTA dan menjadi acuan klub di seluruh dunia.</p>
+      </div>
+      <div class="info-card warn">
+        <div class="icon-circle">⚓</div>
+        <h3>Aturan 0.5 Poin</h3>
+        <p>Pemain tidak akan mampu merebut set melawan lawan yang ratingnya 0.5 poin lebih tinggi. Jika Anda dibantai 6-0 6-0 oleh pemain 4.0, level maksimal Anda adalah 3.0 — sebagus apa pun teknik pukulan Anda.</p>
+      </div>
+      <div class="info-card warn">
+        <div class="icon-circle">📜</div>
+        <h3>Bukti Sejarah</h3>
+        <p>Tanpa pernah bermain di tim universitas, varsity sekolah menengah, atau juara turnamen lokal — batas atas rating organik Anda umumnya 4.0–4.5, tidak peduli seberapa tinggi self-assessment Anda.</p>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-card alt">
+        <h3>🎯 1.5 – 2.5</h3>
+        <p><strong>Pemula – Menengah Bawah</strong><br>Belum stabil mekanik, sering unforced error, taktik terbatas.</p>
+      </div>
+      <div class="info-card alt">
+        <h3>🎯 3.0 – 3.5</h3>
+        <p><strong>Menengah USTA</strong><br>Konsisten reli tempo sedang, footwork membaik, taktik ganda mulai jalan.</p>
+      </div>
+      <div class="info-card alt">
+        <h3>🎯 4.0 – 4.5</h3>
+        <p><strong>Mahir / Varsity</strong><br>Kontrol kedalaman, servis pertama andal, perencanaan poin bagus.</p>
+      </div>
+      <div class="info-card alt">
+        <h3>🎯 5.0 – 5.5+</h3>
+        <p><strong>Eks-Atlet / Elit</strong><br>Antisipasi, mentalitas, dan senjata di atas rata-rata. Stabil di bawah tekanan.</p>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <h2>Pertanyaan yang Sering Ditanyakan</h2>
+      <details><summary>Apakah hasil bersifat resmi USTA?</summary><p>Tidak. CourtIQ adalah alat self-assessment edukatif berbasis kuesioner USTA-style. Untuk rating resmi, Anda perlu bertanding di liga USTA dan dirate oleh komputer NTRP atau verifier resmi.</p></details>
+      <details><summary>Berapa sering harus tes ulang?</summary><p>Disarankan setiap 3–6 bulan, atau setelah Anda menyelesaikan satu siklus turnamen. Tes ulang lebih sering tidak akan berguna karena perkembangan teknis butuh waktu.</p></details>
+      <details><summary>Apakah data saya dikirim ke server?</summary><p>Tidak. Semua jawaban Anda hanya disimpan di browser (localStorage) — tidak ada server yang menerima data. Anda bisa hapus kapan saja lewat tombol "Tes Ulang".</p></details>
+      <details><summary>Bagaimana cara naik level?</summary><p>Fokus pada bagian terlemah dari breakdown radar Anda. Latihan rutin 3–5 kali per minggu, mainkan turnamen riil, dan minta evaluasi pelatih bersertifikat.</p></details>
+    </section>
+
+    <footer class="footer">
+      <p>CourtIQ &copy; 2026 · Open Source · Bukan afiliasi resmi USTA/NTRP</p>
+    </footer>
+  </section>
+
+  <!-- SCREEN 2: INSTRUCTIONS -->
+  <section id="screen-instructions" class="screen">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-ball"></span>
+        <span class="brand-name">CourtIQ</span>
+      </div>
+      <button class="btn-link" onclick="goToScreen('welcome')">← Kembali</button>
+    </header>
+
+    <main class="instructions">
+      <h1>Cara Mengisi Kuesioner</h1>
+      <p class="lede">Setiap pertanyaan dijawab dengan slider <strong>1.0 hingga 7.0</strong> (langkah 0.5). Jawablah berdasarkan performa Anda di <em>pertandingan resmi</em>, bukan saat latihan ringan.</p>
+
+      <div class="scale-explainer">
+        <div class="scale-bar">
+          <div class="scale-segment" style="background:#FF6B6B"></div>
+          <div class="scale-segment" style="background:#FFA94D"></div>
+          <div class="scale-segment" style="background:#FFD43B"></div>
+          <div class="scale-segment" style="background:#94D82D"></div>
+          <div class="scale-segment" style="background:#2E7D3A"></div>
+        </div>
+        <div class="scale-labels">
+          <div><strong>1.0</strong><span>Pemula Murni</span></div>
+          <div><strong>2.0</strong><span>Pemula Lanjut</span></div>
+          <div><strong>3.0</strong><span>Menengah</span></div>
+          <div><strong>4.0</strong><span>Mahir</span></div>
+          <div><strong>5.0</strong><span>Eks-Atlet</span></div>
+          <div><strong>6.0–7.0</strong><span>Pro</span></div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <h3>💡 Tips Jujur untuk Hasil Akurat</h3>
+        <ul>
+          <li><strong>Patokan pertandingan resmi:</strong> Jangan menilai berdasarkan saat Anda "lagi enak" atau saat lawan main santai.</li>
+          <li><strong>Reality Check otomatis:</strong> Sistem akan memotong rating Anda jika hasil pertandingan kontradiksi dengan self-assessment teknik.</li>
+          <li><strong>Tidak ada nilai "benar":</strong> Lebih baik 2.5 jujur daripada 4.0 ilusi. Hasil hanya berguna kalau jujur.</li>
+          <li><strong>Auto-save:</strong> Progress Anda disimpan otomatis. Boleh tutup tab dan lanjut nanti.</li>
+        </ul>
+      </div>
+
+      <div class="cta-row center">
+        <button class="btn-primary" onclick="startQuestionnaire()">Saya Mengerti, Lanjutkan →</button>
+      </div>
+    </main>
+  </section>
+
+  <!-- SCREEN 3: QUESTIONNAIRE -->
+  <section id="screen-quiz" class="screen">
+    <header class="topbar sticky">
+      <div class="brand">
+        <span class="brand-ball"></span>
+        <span class="brand-name">CourtIQ</span>
+      </div>
+      <div class="progress-info">
+        <span id="progress-text">Bagian 1 dari 6</span>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span id="progress-count">0 / 50</span>
+      </div>
+    </header>
+
+    <nav class="section-tabs" id="section-tabs"></nav>
+
+    <main class="quiz-main">
+      <h2 id="section-title"></h2>
+      <p id="section-desc" class="section-desc"></p>
+      <div id="questions-list"></div>
+
+      <div class="quiz-nav">
+        <button class="btn-ghost" id="btn-prev" onclick="prevSection()">← Bagian Sebelumnya</button>
+        <button class="btn-primary" id="btn-next" onclick="nextSection()">Bagian Berikutnya →</button>
+      </div>
+    </main>
+
+    <aside class="glossary-panel">
+      <details>
+        <summary><strong>📖 Glosarium Istilah Tenis</strong> (klik untuk membuka)</summary>
+        <div class="glossary-grid">
+          <div><strong>Unforced error:</strong> Kesalahan yang Anda buat tanpa tekanan dari lawan.</div>
+          <div><strong>Forced error:</strong> Kesalahan karena tekanan/permainan bagus lawan.</div>
+          <div><strong>Continental grip:</strong> Pegangan raket "menjabat tangan" — wajib untuk servis & voli.</div>
+          <div><strong>Pronasi:</strong> Putaran lengan-bawah saat servis untuk menambah kekuatan.</div>
+          <div><strong>Kick serve:</strong> Servis berputar kuat yang memantul tinggi ke arah backhand.</div>
+          <div><strong>Slice:</strong> Pukulan dengan putaran ke bawah, melayang rendah dan tipis.</div>
+          <div><strong>Topspin:</strong> Putaran ke depan, bola melengkung jatuh cepat di dalam garis.</div>
+          <div><strong>Approach shot:</strong> Pukulan pendekatan sebelum maju ke net.</div>
+          <div><strong>Half-volley:</strong> Voli pendek tepat setelah bola memantul di kaki Anda.</div>
+          <div><strong>Drop volley:</strong> Voli sentuhan halus yang jatuh persis di balik net.</div>
+          <div><strong>Poaching:</strong> Memotong bola lawan di depan net pada permainan ganda.</div>
+          <div><strong>Run-around forehand:</strong> Memutar tubuh untuk hindari backhand.</div>
+          <div><strong>Lob defensif:</strong> Bola tinggi untuk membeli waktu saat terdesak.</div>
+          <div><strong>Topspin lob:</strong> Lob menyerang dengan putaran depan untuk lewati pemain net.</div>
+          <div><strong>Drop shot:</strong> Pukulan pendek melembut, jatuh dekat net lawan.</div>
+        </div>
+      </details>
+    </aside>
+  </section>
+
+  <!-- SCREEN 4: RESULT -->
+  <section id="screen-result" class="screen">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-ball"></span>
+        <span class="brand-name">CourtIQ</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-ghost small" onclick="resetQuiz()">🔄 Tes Ulang</button>
+      </div>
+    </header>
+
+    <main class="result-main" id="result-content">
+      <div class="result-hero">
+        <span class="result-label">RATING NTRP ANDA</span>
+        <div class="result-number" id="result-number">—</div>
+        <div class="result-tier" id="result-tier">—</div>
+        <div class="result-tier-desc" id="result-tier-desc"></div>
+      </div>
+
+      <div class="result-card reality" id="reality-card">
+        <h3>⚓ Reality Check</h3>
+        <div id="reality-note"></div>
+        <div class="reality-formula" id="reality-formula"></div>
+      </div>
+
+      <div class="result-card">
+        <h3>📊 Breakdown per Bagian</h3>
+        <div class="chart-wrap">
+          <canvas id="radar-chart"></canvas>
+        </div>
+        <div class="section-breakdown" id="section-breakdown"></div>
+      </div>
+
+      <div class="result-card">
+        <h3>🎯 Rekomendasi Latihan</h3>
+        <div id="recommendations"></div>
+      </div>
+
+      <div class="result-card">
+        <h3>📋 Detail Skor Anda</h3>
+        <details>
+          <summary>Lihat semua jawaban (50 pertanyaan)</summary>
+          <div id="all-answers" class="all-answers"></div>
+        </details>
+      </div>
+
+      <div class="cta-row center no-print">
+        <button class="btn-primary" onclick="exportPDF()">📄 Unduh Hasil PDF</button>
+        <button class="btn-ghost" onclick="resetQuiz()">🔄 Tes Ulang</button>
+        <button class="btn-ghost" onclick="shareResult()">📤 Salin Link</button>
+      </div>
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
